@@ -29,16 +29,17 @@ nav {
     align-items: center;
     justify-content: space-between;
     padding: 0 5%;
+    flex-wrap: wrap;
 }
 
 .logo img {
-    height: 70px;
+    height: 65px;
     width: auto;
 }
 
 .nav-links {
     display: flex;
-    gap: 35px;
+    gap: 30px;
 }
 
 .nav-links a {
@@ -69,27 +70,27 @@ nav {
     width: 100%;
 }
 
+/* ==================== Hero ==================== */
 .hero {
     height: 100vh;
-    background: linear-gradient(rgba(231, 215, 215, 0.65), rgba(0,0,0,0.75)),
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)),
                 url('hero.jpg') center/cover no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    position: relative;
 }
 
 .hero-content h1 {
-    font-size: 4.5rem;
+    font-size: 4.4rem;
     margin-bottom: 20px;
     font-weight: bold;
     color: #ffffff;
-    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    text-shadow: 0 4px 15px rgba(0,0,0,0.7);
 }
 
 .hero-content p {
-    font-size: 1.90rem;
+    font-size: 1.4rem;
     max-width: 900px;
     margin: 0 auto 40px;
     color: #e0f0ff;
@@ -114,7 +115,7 @@ nav {
 
 /* ==================== Common Sections ==================== */
 .section-title {
-    font-size: 2.9rem;
+    font-size: 2.8rem;
     text-align: center;
     margin-bottom: 70px;
     color: #ffffff;
@@ -132,35 +133,20 @@ nav {
     transform: translateX(-50%);
 }
 
-/* ==================== About Section ==================== */
-.about-section {
-    padding: 140px 5% 120px;
+/* About, Services, Contact, etc. */
+.about-section, .services-section, .courses-section, .contact-section, .service-detail {
+    padding: 130px 5% 100px;
+}
+
+.about-section, .contact-section, .service-detail {
     background: linear-gradient(135deg, #0f172a, #1e2937);
 }
 
-.about-text-center {
-    max-width: 900px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.about-text-center p {
-    font-size: 1.25rem;
-    line-height: 1.9;
-    margin-bottom: 32px;
-    color: #e0f0ff;
-}
-
-.about-text-center strong {
-    color: #2196F3;
-}
-
-/* ==================== Services & Courses ==================== */
 .services-section, .courses-section {
-    padding: 140px 5% 120px;
     background: #0a0a0a;
 }
 
+/* Grid */
 .services-grid, .courses-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -189,34 +175,9 @@ nav {
     font-size: 1.4rem;
 }
 
-.service-card:hover h3 {
-    color: #2196F3;
-}
-
 .service-card p {
     color: #c0d4ff;
     line-height: 1.7;
-}
-
-/* Service Detail Page */
-.service-detail {
-    padding: 140px 5% 100px;
-    background: #0a0a0a;
-}
-
-.service-detail h1 {
-    font-size: 3rem;
-    text-align: center;
-    margin-bottom: 40px;
-    color: #ffffff;
-}
-
-.service-description {
-    max-width: 900px;
-    margin: 0 auto 60px;
-    text-align: center;
-    font-size: 1.3rem;
-    color: #c0d4ff;
 }
 
 /* Footer */
@@ -226,36 +187,24 @@ nav {
     text-align: center;
     padding: 40px 20px;
     margin-top: 80px;
-    border-top: 1px solid #e5e7eb;
 }
 
 .footer p {
     margin: 8px 0;
-    font-size: 1.05rem;
-}
-
-.footer p:last-child {
-    color: #6b7280;
 }
 
 /* WhatsApp Button */
-.request-section {
-    text-align: center;
-    margin: 60px 0;
-}
-
 .whatsapp-btn {
     background: #25D366 !important;
     color: white !important;
     font-size: 1.3rem;
-    padding: 20px 50px;
+    padding: 18px 45px;
     display: inline-flex;
     align-items: center;
     gap: 12px;
     border-radius: 50px;
     text-decoration: none;
     box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
-    transition: all 0.3s;
 }
 
 .whatsapp-btn:hover {
@@ -263,75 +212,30 @@ nav {
     transform: translateY(-5px);
 }
 
-/* Scroll Behavior */
-section[id] { 
-    scroll-margin-top: 90px; 
-}
+/* Scroll */
+section[id] { scroll-margin-top: 90px; }
+html { scroll-behavior: smooth; }
 
-html { 
-    scroll-behavior: smooth; 
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    nav { flex-direction: column; gap: 15px; }
+/* ==================== Responsive ==================== */
+@media (max-width: 992px) {
     .nav-links { gap: 20px; }
-    .hero-content h1 { font-size: 2.8rem; }
+    .hero-content h1 { font-size: 3.4rem; }
+}
+
+@media (max-width: 768px) {
+    nav { 
+        flex-direction: column; 
+        gap: 12px; 
+        padding: 10px 5%; 
+    }
+    .nav-links { gap: 18px; font-size: 15px; }
+    .hero { height: 85vh; }
+    .hero-content h1 { font-size: 2.7rem; }
+    .hero-content p { font-size: 1.15rem; }
     .section-title { font-size: 2.4rem; }
 }
-.contact-section {
-    padding: 140px 5% 100px;
-    background: linear-gradient(135deg, #0f172a, #1e2937);
-    text-align: center;
-}
 
-.contact-text {
-    font-size: 1.35rem;
-    max-width: 700px;
-    margin: 0 auto 50px;
-    color: #c0d4ff;
-}
-
-.social-icons {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    flex-wrap: wrap;
-    margin-bottom: 50px;
-}
-
-.social-btn {
-    padding: 16px 32px;
-    background: #1e2937;
-    color: #e0e0e0;
-    text-decoration: none;
-    border-radius: 50px;
-    font-size: 1.15rem;
-    transition: all 0.3s;
-    border: 1px solid #334155;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.social-btn:hover {
-    transform: translateY(-8px);
-    background: #2196F3;
-    color: white;
-}
-
-.whatsapp:hover { background: #25D366 !important; }
-
-.contact-info {
-    font-size: 1.4rem;
-    margin-top: 30px;
-}
-
-.contact-info a {
-    color: #2196F3;
-    text-decoration: none;
-}
-
-.contact-info a:hover {
-    text-decoration: underline;
+@media (max-width: 480px) {
+    .hero-content h1 { font-size: 2.3rem; }
+    .service-card { padding: 25px 18px; }
 }
